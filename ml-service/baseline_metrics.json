@@ -1,0 +1,6 @@
+{
+  "roc_auc": 0.9431,
+  "f1_score": 0.313,
+  "avg_inference_ms": 0.0082,
+  "model_version": "v1.0.0"
+}

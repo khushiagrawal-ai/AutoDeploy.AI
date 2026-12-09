@@ -1,0 +1,9 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+ml-service/model.joblib
+ml-service/golden_test.npz
+infra/.terraform/
+infra/*.tfstate*
+infra/*.pem
