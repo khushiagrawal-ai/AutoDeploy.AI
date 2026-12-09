@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 const GITHUB_REPO = process.env.NEXT_PUBLIC_GITHUB_REPO || "khushiagrawal-ai/AutoDeploy.AI";
 const AGENT_URL = process.env.AGENT_WEBHOOK_URL || "";

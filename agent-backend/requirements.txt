@@ -1,4 +1,4 @@
-﻿fastapi>=0.115.0
+fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 langgraph>=0.2.60
 langchain-groq>=0.2.4

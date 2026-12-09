@@ -1,4 +1,4 @@
-﻿services:
+services:
   ml-stable:
     image: ghcr.io/khushiagrawal-ai/autodeploy-ai-ml:${STABLE_TAG:-latest}
     container_name: ml-stable

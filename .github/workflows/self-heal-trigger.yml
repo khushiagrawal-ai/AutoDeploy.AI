@@ -1,4 +1,4 @@
-﻿name: Trigger LangGraph Self-Healing Agent
+name: Trigger LangGraph Self-Healing Agent
 
 on:
   workflow_run:

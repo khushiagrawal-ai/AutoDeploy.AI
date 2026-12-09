@@ -1,4 +1,4 @@
-﻿name: AutoDeploy.AI Dual-Gate ML Pipeline
+name: AutoDeploy.AI Dual-Gate ML Pipeline
 
 on:
   push:
