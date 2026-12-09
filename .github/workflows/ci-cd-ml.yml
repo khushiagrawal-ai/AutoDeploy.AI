@@ -5,6 +5,7 @@ on:
     branches: [main, feat/v2-agentic-mlops]
     paths:
       - "ml-service/**"
+      - "infra/**"
       - ".github/workflows/ci-cd-ml.yml"
   pull_request:
     branches: [main]
@@ -100,3 +101,39 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy-canary-to-ec2:
+    name: Canary Rollout & Prometheus SLO Verification (AWS EC2)
+    needs: build-scan-and-push
+    if: github.event_name == 'push' && vars.EC2_HOST != ''
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout infra configs
+        uses: actions/checkout@v4
+
+      - name: Sync Nginx, Prometheus & Compose configs to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ vars.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "infra/docker-compose.yml,infra/nginx.conf,infra/prometheus.yml,infra/canary_watcher.sh"
+          target: "/opt/autodeploy"
+          strip_components: 1
+
+      - name: Deploy Canary Container & Run SLO Watcher
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ vars.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /opt/autodeploy
+            chmod +x canary_watcher.sh
+            export CANARY_TAG=${{ github.sha }}
+            export CANARY_VERSION=${{ github.sha }}
+            docker compose pull ml-canary
+            docker compose up -d
+            docker exec nginx-gateway nginx -s reload
+            ./canary_watcher.sh 30

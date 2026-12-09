@@ -1,0 +1,15 @@
+﻿global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "ml-stable"
+    static_configs:
+      - targets: ["ml-stable:8000"]
+        labels:
+          track: "stable"
+
+  - job_name: "ml-canary"
+    static_configs:
+      - targets: ["ml-canary:8000"]
+        labels:
+          track: "canary"

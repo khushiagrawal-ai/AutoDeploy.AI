@@ -1,0 +1,37 @@
+﻿services:
+  ml-stable:
+    image: ghcr.io/khushiagrawal-ai/autodeploy-ai-ml:${STABLE_TAG:-latest}
+    container_name: ml-stable
+    restart: unless-stopped
+    environment:
+      - MODEL_VERSION=${STABLE_VERSION:-v1.0.0}
+      - RELEASE_TRACK=stable
+
+  ml-canary:
+    image: ghcr.io/khushiagrawal-ai/autodeploy-ai-ml:${CANARY_TAG:-latest}
+    container_name: ml-canary
+    restart: unless-stopped
+    environment:
+      - MODEL_VERSION=${CANARY_VERSION:-v1.0.1-canary}
+      - RELEASE_TRACK=canary
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx-gateway
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - ml-stable
+      - ml-canary
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
