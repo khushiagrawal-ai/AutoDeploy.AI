@@ -158,7 +158,7 @@ export default function ControlPlanePage() {
             <span>CANARY SLO ROLLBACK</span>
             <ShieldCheck className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-3xl font-bold text-white mt-2"><{b?.canaryRollbackSeconds ?? 12}s</div>
+          <div className="text-3xl font-bold text-white mt-2">{"<"}{b?.canaryRollbackSeconds ?? 12}s</div>
           <p className="text-xs text-slate-400 mt-1">Nginx 90/10 split + Prometheus auto-revert</p>
         </div>
 
@@ -209,7 +209,7 @@ export default function ControlPlanePage() {
             </div>
             <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
               <div className="text-slate-400">Error Budget Policy</div>
-              <div className="text-base font-bold text-white mt-0.5">5xx < 1.0%</div>
+              <div className="text-base font-bold text-white mt-0.5">5xx {"<"} 1.0%</div>
               <div className="text-cyan-400">Prometheus 5s scrape</div>
             </div>
           </div>
