@@ -1,0 +1,22 @@
+﻿name: Trigger LangGraph Self-Healing Agent
+
+on:
+  workflow_run:
+    workflows: ["AutoDeploy.AI Dual-Gate ML Pipeline"]
+    types: [completed]
+
+jobs:
+  dispatch-self-heal:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && vars.AGENT_WEBHOOK_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify LangGraph Self-Healing Control Plane
+        run: |
+          curl -sS -X POST "${{ vars.AGENT_WEBHOOK_URL }}/webhook/ci-failure" \
+            -H "Content-Type: application/json" \
+            -H "X-Webhook-Secret: ${{ secrets.AGENT_WEBHOOK_SECRET }}" \
+            -d '{
+              "run_id": ${{ github.event.workflow_run.id }},
+              "branch": "${{ github.event.workflow_run.head_branch }}",
+              "workflow_name": "${{ github.event.workflow_run.name }}"
+            }'
